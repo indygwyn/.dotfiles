@@ -438,10 +438,10 @@ darwin*)
         vim +PlugUpgrade +PlugUpdate +PlugClean +qall
     }
     function daily-up {
-        brew update && brew upgrade && brew cleanup
-        mise upgrade
-        sf update
-        vim +PlugUpgrade +PlugUpdate +PlugClean +qall
+        command -v brew >/dev/null && { brew update && brew upgrade && brew cleanup; }
+        command -v mise >/dev/null && mise upgrade
+        command -v sf >/dev/null && sf update
+        [ -f ~/.vim/autoload/plug.vim ] && vim +PlugUpgrade +PlugUpdate +PlugClean +qall
     }
     function f { open -a "Finder" "${1-.}"; }
     function pdfman() {

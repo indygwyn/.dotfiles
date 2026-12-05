@@ -570,3 +570,17 @@ export NODE_USE_SYSTEM_CA="1"
 export UV_NATIVE_TLS="true"
 export PATH="$PATH:/Users/tholt/.aisuite/bin:/Users/tholt/.aisuite/bin/aliases"
 # <<< aisuite <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/twh/.local/bin:$PATH"
+
+# claude-local: Claude Code against the Windows box LM Studio (Qwen3.5-9B).
+# Normal `claude` stays on Claude Pro OAuth; these vars scope to this call only.
+claude-local() {
+    ANTHROPIC_BASE_URL=http://192.168.105.124:1234 \
+    ANTHROPIC_AUTH_TOKEN=lm-studio-local \
+    ANTHROPIC_MODEL=qwen3.5-9b \
+    ANTHROPIC_SMALL_FAST_MODEL=qwen3.5-9b \
+    command claude "$@"
+}

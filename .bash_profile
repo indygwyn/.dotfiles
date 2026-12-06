@@ -56,3 +56,7 @@ export NODE_USE_SYSTEM_CA="1"
 export UV_NATIVE_TLS="true"
 export PATH="$PATH:/Users/tholt/.aisuite/bin:/Users/tholt/.aisuite/bin/aliases"
 # <<< aisuite <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/twh/.local/bin:$PATH"

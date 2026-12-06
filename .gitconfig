@@ -41,7 +41,7 @@
       followTags = true
     	autoSetupRemote = true
 [commit]
-      gpgsign = true
+	gpgsign = true
 [include]
       path = ~/.gitconfig-local
 [submodule]
@@ -142,3 +142,7 @@
 	provider = github
 [credential "https://c360-ai-suite.sfproxy.monitoring.dev1-uswest2.aws.sfdc.cl"]
 	provider = generic
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = /Users/twh/.config/git/allowed_signers

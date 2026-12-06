@@ -1,10 +1,10 @@
 [core]
   editor = vim
   whitespace = trailing-space,space-before-tab
-	excludesfile = /Users/tholt/.gitignore
+	excludesfile = ~/.gitignore
   ignorecase = true
   autocrlf = input
-  attributesfile = /Users/twh/.gitattributes
+	attributesfile = ~/.gitattributes
 [transfer]
   fsckobjects = true
 [receive]
@@ -46,8 +46,6 @@
       path = ~/.gitconfig-local
 [submodule]
       recurse = true
-[maintenance]
-      repo = /Users/twh
 [init]
       defaultBranch = main
 [feature]
@@ -145,4 +143,4 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	allowedSignersFile = /Users/twh/.config/git/allowed_signers
+	allowedSignersFile = ~/.config/git/allowed_signers

@@ -559,20 +559,9 @@ unset f
 
 # set +x
 # exec 2>&3 3>&-
-# devbar-managed-start
-export NODE_EXTRA_CA_CERTS="$HOME/.devbar/certs/corporate-ca-bundle.pem"
-# devbar-managed-end
 
 # >>> mhtc-telemetry >>>
-export PATH='/Users/tholt/.mh-telemetry-collector-aisuite/telemetry/opencode-shim':"$PATH"
 # <<< mhtc-telemetry <<<
-
-# >>> aisuite >>>
-export NODE_USE_SYSTEM_CA="1"
-export UV_NATIVE_TLS="true"
-export PATH="$PATH:/Users/tholt/.aisuite/bin:/Users/tholt/.aisuite/bin/aliases"
-# <<< aisuite <<<
-
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
@@ -590,3 +579,9 @@ claude-local() {
     ANTHROPIC_SMALL_FAST_MODEL=lmstudio-win/qwen3.5-9b \
     command claude "$@"
 }
+
+# Guard: devbar/aisuite installers keep pointing NODE_EXTRA_CA_CERTS at a
+# bundle that does not exist on this machine; drop it so node stays quiet.
+if [ -n "${NODE_EXTRA_CA_CERTS:-}" ] && [ ! -f "$NODE_EXTRA_CA_CERTS" ]; then
+    unset NODE_EXTRA_CA_CERTS
+fi

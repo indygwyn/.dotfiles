@@ -566,7 +566,7 @@ unset f
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
 
-# claude-local: Claude Code against the Windows box LM Studio (Qwen3.5-9B),
+# claude-local: Claude Code against the Windows box Unsloth Studio (Qwen4-35B-A3B),
 # routed through the local claude-code-router gateway (127.0.0.1:3456), which
 # translates Anthropic -> OpenAI (LM Studio's own Anthropic endpoint 500s on
 # Claude Code requests). Normal `claude` stays on Claude Pro OAuth; these
@@ -575,8 +575,8 @@ export PATH="$HOME/.local/bin:$PATH"
 claude-local() {
     ANTHROPIC_BASE_URL=http://127.0.0.1:3456 \
     ANTHROPIC_AUTH_TOKEN="$(sqlite3 "$HOME/.claude-code-router/config.sqlite" "select encrypted_key from api_keys where id='local-gateway'")" \
-    ANTHROPIC_MODEL=lmstudio-win/qwen3.5-9b \
-    ANTHROPIC_SMALL_FAST_MODEL=lmstudio-win/qwen3.5-9b \
+    ANTHROPIC_MODEL=unsloth-win/unsloth/Qwen4-35B-A3B-GGUF \
+    ANTHROPIC_SMALL_FAST_MODEL=unsloth-win/unsloth/Qwen4-35B-A3B-GGUF \
     command claude "$@"
 }
 

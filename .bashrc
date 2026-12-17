@@ -430,19 +430,6 @@ darwin*)
     function brew-up {
         brew update && brew upgrade && brew cleanup
     }
-    function mise-up {
-        mise self-update
-        mise plugins update --all
-    }
-    function vim-up {
-        vim +PlugUpgrade +PlugUpdate +PlugClean +qall
-    }
-    function daily-up {
-        command -v brew >/dev/null && { brew update && brew upgrade && brew cleanup; }
-        command -v mise >/dev/null && mise upgrade
-        command -v sf >/dev/null && sf update
-        [ -f ~/.vim/autoload/plug.vim ] && vim +PlugUpgrade +PlugUpdate +PlugClean +qall
-    }
     function f { open -a "Finder" "${1-.}"; }
     function pdfman() {
         mandoc -T pdf "$(/usr/bin/man -w "$@")" | open -fa Preview
@@ -497,6 +484,21 @@ linux*)
     alias yesterday='date -d yesterday +"%A %B %d, %Y"'
     ;;
 esac
+
+# Update helpers (cross-platform; moved out of the darwin-only block 2026-12-17)
+function mise-up {
+    mise self-update
+    mise plugins update --all
+}
+function vim-up {
+    vim +PlugUpgrade +PlugUpdate +PlugClean +qall
+}
+function daily-up {
+    command -v brew >/dev/null && { brew update && brew upgrade && brew cleanup; }
+    command -v mise >/dev/null && mise upgrade
+    command -v sf >/dev/null && sf update
+    [ -f ~/.vim/autoload/plug.vim ] && vim +PlugUpgrade +PlugUpdate +PlugClean +qall
+}
 
 alias idle='while true ; do uname -a ; uptime ; sleep 30 ; done'
 alias ipsort='sort  -n -t . -k 1,1 -k 2,2 -k 3,3 -k 4,4'
@@ -573,7 +575,7 @@ export PATH="$PATH:/Users/tholt/.aisuite/bin:/Users/tholt/.aisuite/bin/aliases"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/twh/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # claude-local: Claude Code against the Windows box LM Studio (Qwen3.5-9B),
 # routed through the local claude-code-router gateway (127.0.0.1:3456), which

@@ -59,4 +59,4 @@ export PATH="$PATH:/Users/tholt/.aisuite/bin:/Users/tholt/.aisuite/bin/aliases"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/twh/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
